@@ -1,0 +1,11 @@
+<!doctype html>
+<html>
+<body>
+  <p>Hi {{ name }},</p>
+  <div>
+    {{ campaign.email_content | safe }}
+  </div>
+  <p><a href="{{ tracking_url }}">Click here to respond</a></p>
+  <p>Thanks,<br/>Team</p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Response for {{ recipient.name or recipient.email }}</h2>
+<form method="post" action="/track/{{ recipient.tracking_id }}/submit">
+  <label for="message">Message</label><br/>
+  <textarea id="message" name="message" rows="6" cols="60"></textarea><br/>
+  <label for="rating">Rating (1-5)</label>
+  <input id="rating" name="rating" type="number" min="1" max="5"/><br/>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}

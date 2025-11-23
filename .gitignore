@@ -1,0 +1,75 @@
+# -----------------------------------
+# Python
+# -----------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+*.env
+
+# -----------------------------------
+# Flask / App / Runtime
+# -----------------------------------
+instance/
+*.pid
+
+# SQLite or other local DB files
+*.sqlite
+*.sqlite3
+*.db
+
+# -----------------------------------
+# Flask-Migrate
+# -----------------------------------
+migrations/versions/*.pyc
+migrations/versions/*.py~
+
+# Keep migration scripts, ignore noise
+migrations/*.log
+migrations/__pycache__/
+
+# -----------------------------------
+# OS-specific
+# -----------------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------------
+# IDE / Editor
+# -----------------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# -----------------------------------
+# Byte-compiled / cache
+# -----------------------------------
+cache/
+*.cache
+*.egg-info/
+dist/
+build/
+
+# -----------------------------------
+# Logs
+# -----------------------------------
+logs/
+*.log
+
+# -----------------------------------
+# Secrets / Keys / Credentials
+# -----------------------------------
+.env
+*.env
+config.ini
+credentials.json
+aws_credentials

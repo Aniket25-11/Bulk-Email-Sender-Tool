@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Campaign: {{ campaign.name }}</h2>
+
+<p><strong>Subject:</strong> {{ campaign.subject }}</p>
+
+<h3>Email Content</h3>
+<div style="border:1px solid #ccc; padding: 10px;">
+  {{ campaign.email_content | safe }}
+</div>
+
+<hr>
+
+<h3>Upload Recipients CSV</h3>
+
+<form action="/campaigns/{{ campaign.id }}/upload_csv" 
+      method="POST" 
+      enctype="multipart/form-data">
+
+  <input type="file" name="file" accept=".csv" required>
+  <button type="submit">Upload CSV</button>
+</form>
+
+<p>Format: <code>email,name</code></p>
+
+<hr>
+
+<h3>Recipients</h3>
+<ul>
+  {% for r in recipients %}
+    <li>{{ r.email }} — {{ r.status }}</li>
+  {% else %}
+    <p>No recipients yet.</p>
+  {% endfor %}
+</ul>
+
+<hr>
+
+<h3>Actions</h3>
+<form method="POST" action="/campaigns/{{ campaign.id }}/send_ui">
+  <button type="submit">Send Campaign Emails</button>
+</form>
+
+{% endblock %}
